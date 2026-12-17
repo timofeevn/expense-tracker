@@ -1,0 +1,29 @@
+### Регистрация
+POST http://localhost:8000/api/v1/auth/register
+Content-Type: application/json
+
+{"first_name": "Anna", "last_name": "Ivanova", "login": "anna", "password": "password123"}
+
+### Вход (получить токены)
+POST http://localhost:8000/api/v1/auth/login
+Content-Type: application/x-www-form-urlencoded
+
+username=anna&password=password123
+
+### Категория
+POST http://localhost:8000/api/v1/categories
+Authorization: Bearer <ACCESS_TOKEN>
+Content-Type: application/json
+
+{"name": "Еда"}
+
+### Расход
+POST http://localhost:8000/api/v1/transactions
+Authorization: Bearer <ACCESS_TOKEN>
+Content-Type: application/json
+
+{"title": "Обед", "type": "expense", "amount": "450.50", "date": "2026-12-17", "category_id": 1}
+
+### Аналитика
+GET http://localhost:8000/api/v1/analytics/summary
+Authorization: Bearer <ACCESS_TOKEN>
